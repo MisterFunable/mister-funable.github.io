@@ -18,7 +18,7 @@ _site/
 .jekyll-cache/
 .jekyll-metadata
 .bundle/
-vendor/
+/vendor/
 _site/
 
 # IDE/Editor folders
