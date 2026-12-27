@@ -2,6 +2,10 @@
 let contentLoaded = false;
 let domContentLoaded = false;
 
+// The last version of the gist that still has the lightsaber guide. The current
+// version only holds the AliExpress tips.
+const LIGHTSABERS_REVISION = '989db8cf5d2067e5e0ba301d440bb4805f546e67';
+
 // Configuration for your Gists
 const gistConfig = {
   'about': {
@@ -19,7 +23,7 @@ const gistConfig = {
     },
     es: {
       id: 'a59bc0b0db41e68ade5598c58bdea9c1',
-      file: 'en-resin-inventory.md'  // Spanish version not available yet
+      file: 'es-resin-inventory.md'
     }
   },
   'subscribers-suggestions': {
@@ -33,20 +37,23 @@ const gistConfig = {
     },
     es: {
       id: '54e5fc9e6994014c85e96b6fa5380331',
-      file: 'en-subscribers-suggestions.md'  // Spanish version not available yet
+      file: 'es-subscribers-suggestions.md'
     }
   },
   'lightsabers': {
     en: {
       id: '4fe2e2d97a6ca98549e4fa4c5a008556',
+      revision: LIGHTSABERS_REVISION,
       file: 'en-lightsabers-fonts.md'
     },
     jp: {
       id: '4fe2e2d97a6ca98549e4fa4c5a008556',
+      revision: LIGHTSABERS_REVISION,
       file: 'jp-lightsabers-fonts.md'
     },
     es: {
       id: '4fe2e2d97a6ca98549e4fa4c5a008556',
+      revision: LIGHTSABERS_REVISION,
       file: 'es-lightsabers-fonts.md'
     }
   },
@@ -57,11 +64,11 @@ const gistConfig = {
     },
     jp: {
       id: '73d7afa3aa3f6d596152a1928c697fd0',
-      file: 'jp-stores-review.md'
+      file: 'en-stores-review.md'  // Japanese version not available yet
     },
     es: {
       id: '73d7afa3aa3f6d596152a1928c697fd0',
-      file: 'es-stores-review.md'
+      file: 'en-stores-review.md'  // Spanish version not available yet
     }
   },
   'aliexpress': {
@@ -70,7 +77,7 @@ const gistConfig = {
       file: 'en-aliexpress-advices.md'
     },
     jp: {
-      id: '497cc5a1acc7be40f38985825cdd9197',
+      id: '4fe2e2d97a6ca98549e4fa4c5a008556',
       file: 'jp-aliexpress-advices.md'
     },
     es: {
@@ -98,7 +105,7 @@ const gistConfig = {
       file: 'en-aliexpress-advices.md'  // Using aliexpress advice for now
     },
     jp: {
-      id: '497cc5a1acc7be40f38985825cdd9197',
+      id: '4fe2e2d97a6ca98549e4fa4c5a008556',
       file: 'jp-aliexpress-advices.md'  // Using aliexpress advice for now
     },
     es: {
@@ -119,73 +126,25 @@ const gistConfig = {
   // Add more pages as needed
 };
 
-// Function to fetch Gist content
-async function fetchGistContent(gistConfig) {
-  try {
-    console.log('Fetching gist:', gistConfig.id, 'file:', gistConfig.file); // Debug log
-    
-    // Owner can be provided; default to account owner
-    const DEFAULT_GIST_OWNER = 'MisterFunable';
-    const owner = gistConfig.owner || DEFAULT_GIST_OWNER;
-    const revision = gistConfig.revision || gistConfig.rev || gistConfig.sha || '';
-    
-    const rawOwnerUrl = revision
-      ? `https://gist.githubusercontent.com/${owner}/${gistConfig.id}/raw/${revision}/${gistConfig.file}`
-      : `https://gist.githubusercontent.com/${owner}/${gistConfig.id}/raw/${gistConfig.file}`;
-    const rawAnonUrl = revision
-      ? `https://gist.githubusercontent.com/anonymous/${gistConfig.id}/raw/${revision}/${gistConfig.file}`
-      : `https://gist.githubusercontent.com/anonymous/${gistConfig.id}/raw/${gistConfig.file}`;
+// Fetch one file of a gist. Only GitHub is asked: the text is shown as HTML, so
+// it must not come through a proxy or from somebody else's gist.
+async function fetchGistContent({ id, file, revision }) {
+  const raw = `https://gist.githubusercontent.com/MisterFunable/${id}/raw/${revision ? revision + '/' : ''}${file}`;
+  const response = await fetch(raw);
+  if (!response.ok) throw new Error(`${file}: HTTP ${response.status}`);
+  return response.text();
+}
 
-    // Try multiple approaches to fetch the gist content
-    const approaches = [
-      // Approach 1: Direct gist URL with owner
-      rawOwnerUrl,
-      // Approach 2: Direct gist URL (anonymous fallback)
-      rawAnonUrl,
-      // Approach 3: GitHub API (usually CORS enabled)
-      `https://api.github.com/gists/${gistConfig.id}`,
-      // Approach 4: CORS proxy (owner)
-      `https://cors-anywhere.herokuapp.com/${rawOwnerUrl}`,
-      // Approach 5: Alternative CORS proxy (owner)
-      `https://api.allorigins.win/raw?url=${encodeURIComponent(rawOwnerUrl)}`,
-      // Approach 6: CORS proxy for API
-      `https://cors-anywhere.herokuapp.com/https://api.github.com/gists/${gistConfig.id}`
-    ];
-    
-    for (let i = 0; i < approaches.length; i++) {
-      try {
-        console.log(`Trying approach ${i + 1}:`, approaches[i]);
-        const response = await fetch(approaches[i]);
-        
-        if (response.ok) {
-          // GitHub API response (approach 3 or 6)
-          if (approaches[i].includes('api.github.com/gists/')) {
-            const data = await response.json();
-            const fileContent = data.files && data.files[gistConfig.file];
-            if (fileContent && typeof fileContent.content === 'string') {
-              console.log(`Content loaded successfully using approach ${i + 1}`);
-              return fileContent.content;
-            }
-          } else {
-            // Direct content approaches
-            const content = await response.text();
-            if (content && !content.includes('Error') && !content.includes('Not Found')) {
-              console.log(`Content loaded successfully using approach ${i + 1}`);
-              return content;
-            }
-          }
-        }
-      } catch (approachError) {
-        console.log(`Approach ${i + 1} failed:`, approachError.message);
-        continue;
-      }
-    }
-    
-    throw new Error('All fetch approaches failed');
-  } catch (error) {
-    console.error('Error fetching Gist:', error);
-    return 'Error loading content';
+// The section for a language, created when the page does not have one.
+function contentSection(lang) {
+  let section = document.getElementById(`content-${lang}`);
+  if (!section) {
+    const english = document.getElementById('content-en');
+    section = english.cloneNode(false);
+    section.id = `content-${lang}`;
+    english.parentElement.appendChild(section);
   }
+  return section;
 }
 
 // Function to load content for a specific page
@@ -227,42 +186,24 @@ async function loadPageContent(pageName) {
     return;
   }
 
-  try {
-    const [enContent, esContent] = await Promise.all([
-      fetchGistContent(config.en),
-      fetchGistContent(config.es)
-    ]);
+  if (contentLoaded) return;
+  contentLoaded = true;
 
-    // Only update content if it hasn't been loaded yet
-    if (!contentLoaded) {
-      // Render markdown content
-      document.getElementById('content-en').innerHTML = marked.parse(enContent);
-      document.getElementById('content-es').innerHTML = marked.parse(esContent);
-
-      // Apply Tailwind styles to rendered tables
-      tailwindifyTables('en');
-      tailwindifyTables('es');
-
-      // Initialize syntax highlighting
-      document.querySelectorAll('pre code').forEach((block) => {
-        hljs.highlightBlock(block);
-      });
-
-      // Show content in current language
-      const currentLang = localStorage.getItem('preferredLanguage') || 'en';
-      showContent(currentLang);
-      
-      contentLoaded = true;
-    }
-  } catch (error) {
-    console.error('Error loading page content:', error);
-    // Set error message only if content hasn't been loaded yet
-    if (!contentLoaded) {
-      document.getElementById('content-en').innerHTML = '<p>Error loading content</p>';
-      document.getElementById('content-es').innerHTML = '<p>Error loading content</p>';
-      contentLoaded = true;
-    }
-  }
+  const languages = ['en', 'es', 'jp'];
+  const texts = await Promise.all(languages.map((lang) =>
+    fetchGistContent(config[lang] || config.en).catch((error) => {
+      console.error('Could not load content:', error.message);
+      return null;
+    })
+  ));
+  languages.forEach((lang, i) => {
+    // A language that fails shows the English text.
+    const text = texts[i] || texts[0];
+    contentSection(lang).innerHTML = text ? marked.parse(text) : '<p>Error loading content</p>';
+    tailwindifyTables(lang);
+  });
+  document.querySelectorAll('pre code').forEach((block) => hljs.highlightBlock(block));
+  showContent(localStorage.getItem('preferredLanguage') || 'en');
 }
 
 // Function to show content in selected language
