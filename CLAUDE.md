@@ -91,7 +91,7 @@ footer-loader.js → (page-specific loaders)
 ### Page Structure
 
 ```
-Root Pages: index.html, about.html, one-sixth.html, one-one.html, metal-build.html, custom.html, posts.html
+Root Pages: index.html, about.html, one-sixth.html, one-one.html, metal-build.html (redirects to mechenable.com), custom.html, posts.html
 
 /info/
   - Content-driven pages using GitHub Gists
@@ -165,7 +165,6 @@ Root Pages: index.html, about.html, one-sixth.html, one-one.html, metal-build.ht
 - `info.css` - Gist content pages
 - `content.css` - Markdown rendering styles
 - `about.css` - About page sections
-- `metal-build.css` - Metal build showcase page
 - `form.css` - Form styling for Airtable forms
 
 **Naming Conventions**:

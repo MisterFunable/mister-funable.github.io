@@ -41,14 +41,6 @@
       }
     },
     {
-      path: '/metal-build',
-      title: {
-        en: 'Metal Build Manuals',
-        es: 'Manuales Metal Build',
-        jp: 'メタルビルドマニュアル'
-      }
-    },
-    {
       path: '/info/advise',
       title: {
         en: 'Advice',

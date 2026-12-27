@@ -159,14 +159,6 @@
     <priority>0.7</priority>
   </url>
 
-  <!-- Metal Build -->
-  <url>
-    <loc>https://mydollinventory.com/metal-build.html</loc>
-    <lastmod>2026-02-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
   <!-- YouTube Landing Page -->
   <url>
     <loc>https://mydollinventory.com/youtube.html</loc>

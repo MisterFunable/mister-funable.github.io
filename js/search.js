@@ -105,9 +105,9 @@ class DollInventorySearch {
         keywords: ["stores", "reviews", "ratings", "shopping", "reliability"]
       },
       {
-        title: "Metal Build Mechs",
-        description: "Metal Build mecha collection and information",
-        url: "/metal-build.html",
+        title: "Metal Build Manuals",
+        description: "Metal Build manuals and compatible parts, on Mechenable",
+        url: "https://mechenable.com/",
         category: "Guides",
         keywords: ["metal build", "mechs", "gundam", "robots", "collectibles"]
       },
