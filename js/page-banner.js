@@ -1,10 +1,13 @@
 /**
  * Page Banner with Smart Image Loading
- * Checks for custom banner images and falls back to gradient
+ * Pages without a picture keep the gradient of the stylesheet
  */
 
 (function() {
   'use strict';
+
+  // Pages with their own picture in /assets/images/banners/{name}.webp
+  const BANNER_IMAGES = ['aliexpress', 'exia', 'one-sixth'];
 
   function initPageBanner() {
     const banner = document.querySelector('.page-banner');
@@ -13,49 +16,15 @@
     // Get page name from data attribute or current path
     const pageName = banner.dataset.page || getPageNameFromPath();
 
-    if (!pageName) {
-      console.log('No page name found for banner image');
-      return;
-    }
+    if (!BANNER_IMAGES.includes(pageName)) return;
 
-    // Try to load custom banner image in order of preference:
-    // 1. WebP (best compression, modern browsers)
-    // 2. PNG (lossless, good for graphics)
-    // 3. JPG (lossy, good for photos)
-    tryLoadImage([
-      `/assets/images/banners/${pageName}.webp`,
-      `/assets/images/banners/${pageName}.png`,
-      `/assets/images/banners/${pageName}.jpg`
-    ], banner);
-  }
-
-  /**
-   * Try loading images from an array of paths, using the first one that exists
-   * @param {string[]} imagePaths - Array of image paths to try in order
-   * @param {HTMLElement} banner - Banner element to apply image to
-   */
-  function tryLoadImage(imagePaths, banner) {
-    if (imagePaths.length === 0) {
-      console.log('No custom banner images found, using default gradient');
-      return;
-    }
-
-    const currentPath = imagePaths[0];
-    const img = new Image();
-
-    img.onload = function() {
-      // Image exists and loaded successfully
-      banner.style.backgroundImage = `url('${currentPath}')`;
+    const image = new Image();
+    const path = `/assets/images/banners/${pageName}.webp`;
+    image.onload = () => {
+      banner.style.backgroundImage = `url('${path}')`;
       banner.classList.add('has-custom-image');
-      console.log(`Custom banner loaded: ${currentPath}`);
     };
-
-    img.onerror = function() {
-      // Try next image in the list
-      tryLoadImage(imagePaths.slice(1), banner);
-    };
-
-    img.src = currentPath;
+    image.src = path;
   }
 
   /**

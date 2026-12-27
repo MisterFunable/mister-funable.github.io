@@ -1,101 +1,45 @@
-let currentLanguage = 'en';  // Set English as default
+// Language of the page: 'en', 'jp' or 'es'. Texts are in data-lang-* attributes.
+const LANGUAGES = ['en', 'jp', 'es'];
+// The code browsers and screen readers know. "jp" is a country, not a language.
+const HTML_LANG = { en: 'en', jp: 'ja', es: 'es' };
+
+function savedLanguage() {
+  const saved = localStorage.getItem('preferredLanguage');
+  if (saved === 'cl') return 'es';
+  return LANGUAGES.includes(saved) ? saved : 'en';
+}
+
+// Translate one part of the page. Components call this after they are inserted.
+function applyLanguage(root = document, lang = savedLanguage()) {
+  root.querySelectorAll('[data-lang-en]').forEach((element) => {
+    const text = element.getAttribute(`data-lang-${lang}`) || element.getAttribute('data-lang-en');
+    if (text) element.textContent = text;
+  });
+  LANGUAGES.forEach((code) => {
+    [`lang-${code}`, `mobile-lang-${code}`].forEach((id) => {
+      const button = document.getElementById(id);
+      if (!button) return;
+      button.classList.toggle('active', code === lang);
+      button.setAttribute('aria-pressed', String(code === lang));
+    });
+  });
+}
 
 function changeLanguage(lang) {
-  currentLanguage = lang;
-  document.documentElement.lang = lang;
-
-  // Update inline flag buttons active state
-  const enBtn = document.getElementById('lang-en');
-  const jpBtn = document.getElementById('lang-jp');
-  const esBtn = document.getElementById('lang-es');
-  if (enBtn) {
-    enBtn.classList.toggle('active', lang === 'en');
-    enBtn.setAttribute('aria-pressed', String(lang === 'en'));
-  }
-  if (jpBtn) {
-    jpBtn.classList.toggle('active', lang === 'jp');
-    jpBtn.setAttribute('aria-pressed', String(lang === 'jp'));
-  }
-  if (esBtn) {
-    esBtn.classList.toggle('active', lang === 'es');
-    esBtn.setAttribute('aria-pressed', String(lang === 'es'));
-  }
-
-  // Remove any legacy dropdown selected states if present
-  document.querySelectorAll('.language-list li').forEach(li => li.classList.remove('selected'));
-
-  // Update mobile language switcher active states
-  document.querySelectorAll('.mobile-language-switcher .lang-btn').forEach(btn => {
-    btn.classList.remove('active');
-  });
-
-  const activeMobileBtn = document.querySelector(`#mobile-lang-${lang}`);
-  if (activeMobileBtn) {
-    activeMobileBtn.classList.add('active');
-  }
-
-  // Update all elements with language data
-  document.querySelectorAll('[data-lang-en]').forEach(element => {
-    const key = element.getAttribute(`data-lang-${lang}`);
-    if (key) {
-      element.textContent = key;
-    }
-  });
-
-  // Save language preference
+  if (!LANGUAGES.includes(lang)) lang = 'en';
   localStorage.setItem('preferredLanguage', lang);
-  // Notify listeners on pages that react to language changes
-  try {
-    window.dispatchEvent(new CustomEvent('language-changed', { detail: { lang } }));
-  } catch (e) {}
-  if (typeof window.toggleMascotsForLanguage === 'function') {
-    try { window.toggleMascotsForLanguage(lang); } catch (e) {}
-  }
-  // No dropdown anymore; nothing to close
+  document.documentElement.lang = HTML_LANG[lang];
+  applyLanguage(document, lang);
+  window.dispatchEvent(new CustomEvent('language-changed', { detail: { lang } }));
 }
 
-// Initialize language functionality
+// Called by navbar-loader.js once the flag buttons are on the page.
 function initializeLanguageSwitcher() {
-  const enBtn = document.getElementById('lang-en');
-  const jpBtn = document.getElementById('lang-jp');
-  const esBtn = document.getElementById('lang-es');
-
-  if (enBtn) {
-    enBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      changeLanguage('en');
-    });
-  }
-
-  if (jpBtn) {
-    jpBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      changeLanguage('jp');
-    });
-  }
-
-  if (esBtn) {
-    esBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-      changeLanguage('es');
-    });
-  }
-
-  // Initialize with saved language preference or default to English
-  const savedLanguage = localStorage.getItem('preferredLanguage') || 'en';
-  changeLanguage(savedLanguage);
+  LANGUAGES.forEach((code) => {
+    const button = document.getElementById(`lang-${code}`);
+    if (button) button.onclick = () => changeLanguage(code);
+  });
+  changeLanguage(savedLanguage());
 }
 
-// Initialize when DOM is loaded
-document.addEventListener('DOMContentLoaded', () => {
-  // Wait a bit for navbar to load
-  setTimeout(() => {
-    initializeLanguageSwitcher();
-  }, 100);
-});
-
-// Also initialize when called from navbar loader
-if (typeof window !== 'undefined') {
-  window.initializeLanguageSwitcher = initializeLanguageSwitcher;
-  window.changeLanguage = changeLanguage;
-}
+document.addEventListener('DOMContentLoaded', () => changeLanguage(savedLanguage()));

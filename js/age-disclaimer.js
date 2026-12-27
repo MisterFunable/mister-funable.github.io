@@ -84,19 +84,16 @@
         document.head.appendChild(style);
       }
 
-      // Update language if language switcher is available
-      if (typeof updateLanguageForElement === 'function') {
-        const currentLang = localStorage.getItem('preferredLanguage') || 'en';
-        modal.querySelectorAll('[data-lang-en]').forEach(el => {
-          if (el.hasAttribute(`data-lang-${currentLang}`)) {
-            if (el.tagName === 'BUTTON') {
-              el.textContent = el.getAttribute(`data-lang-${currentLang}`);
-            } else {
-              el.textContent = el.getAttribute(`data-lang-${currentLang}`);
-            }
-          }
-        });
-      }
+      if (typeof applyLanguage === 'function') applyLanguage(modal);
+
+      // Keep the keyboard inside the dialog until a choice is made
+      const buttons = [acceptBtn, leaveBtn].filter(Boolean);
+      modal.addEventListener('keydown', (e) => {
+        if (e.key !== 'Tab') return;
+        e.preventDefault();
+        buttons[(buttons.indexOf(document.activeElement) + 1) % buttons.length].focus();
+      });
+      if (acceptBtn) acceptBtn.focus();
     })
     .catch(error => {
       console.warn('Age disclaimer failed to load:', error);

@@ -141,11 +141,9 @@ function contentSection(lang) {
 async function loadPageContent(pageName) {
   // Prevent multiple loads
   if (contentLoaded) {
-    console.log('Content already loaded, skipping...');
     return;
   }
   
-  console.log('Loading page:', pageName); // Debug log
   // Try direct match first
   let config = gistConfig[pageName];
   
@@ -189,11 +187,11 @@ async function loadPageContent(pageName) {
   languages.forEach((lang, i) => {
     // A language that fails shows the English text.
     const text = texts[i] || texts[0];
-    contentSection(lang).innerHTML = text ? marked.parse(text) : '<p>Error loading content</p>';
+    contentSection(lang).innerHTML = text ? renderMarkdown(text) : '<p>Error loading content</p>';
     tailwindifyTables(lang);
   });
-  document.querySelectorAll('pre code').forEach((block) => hljs.highlightBlock(block));
-  showContent(localStorage.getItem('preferredLanguage') || 'en');
+  document.querySelectorAll('pre code').forEach((block) => hljs.highlightElement(block));
+  showContent(savedLanguage());
 }
 
 // Function to show content in selected language
@@ -232,34 +230,12 @@ function tailwindifyTables(lang) {
   });
 }
 
-// Update the language switcher to handle content
-function changeLanguage(lang) {
-  // Update selected language display
-  const languageSelected = document.querySelector('.language-selected');
-  if (languageSelected) {
-    languageSelected.textContent = lang.toUpperCase();
-  }
-
-  // Update selected state in list
-  document.querySelectorAll('.language-list li').forEach(li => {
-    li.classList.remove('selected');
-    if (li.querySelector('a').getAttribute('onclick').includes(lang)) {
-      li.classList.add('selected');
-    }
-  });
-
-  // Show content in selected language
-  showContent(lang);
-  
-  // Save language preference
-  localStorage.setItem('preferredLanguage', lang);
-}
+window.addEventListener('language-changed', (e) => showContent(e.detail.lang));
 
 // Load content when page loads
 document.addEventListener('DOMContentLoaded', () => {
   // Prevent multiple executions
   if (domContentLoaded) {
-    console.log('DOMContentLoaded already executed, skipping...');
     return;
   }
   domContentLoaded = true;
@@ -283,15 +259,6 @@ document.addEventListener('DOMContentLoaded', () => {
     pageName = pathParts[pathParts.length - 1].replace('.html', '');
   }
   
-  console.log('Loading content for page:', pageName); // Debug log
-  console.log('URL pathname:', window.location.pathname); // Debug log
-  console.log('Path parts:', pathParts); // Debug log
   
-  // Initialize with saved language preference
-  const savedLanguage = localStorage.getItem('preferredLanguage') || 'en';
-  
-  // Load content and then show in correct language
-  loadPageContent(pageName).then(() => {
-    showContent(savedLanguage);
-  });
+  loadPageContent(pageName);
 }); 

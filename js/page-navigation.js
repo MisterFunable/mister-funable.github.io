@@ -41,14 +41,6 @@
       }
     },
     {
-      path: '/info/advise',
-      title: {
-        en: 'Advice',
-        es: 'Consejos',
-        jp: 'アドバイス'
-      }
-    },
-    {
       path: '/info/resin-inventory',
       title: {
         en: 'Resin Inventory',
@@ -127,9 +119,10 @@
         container.innerHTML = html;
         // Render navigation after HTML is loaded
         renderNavigation();
+        if (typeof applyLanguage === 'function') applyLanguage(container);
 
         // Listen for language changes
-        document.addEventListener('language-changed', function() {
+        window.addEventListener('language-changed', function() {
           renderNavigation();
         });
       })

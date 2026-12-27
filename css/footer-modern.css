@@ -75,6 +75,13 @@
   min-height: 100px;
 }
 
+@media (max-width: 768px) {
+  /* The language buttons make the footer taller here */
+  #footer-placeholder {
+    min-height: 210px;
+  }
+}
+
 /* Footer Container */
 .footer-container {
   max-width: 1280px;

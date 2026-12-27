@@ -506,6 +506,20 @@ a.dropdown-btn:visited {
     margin-left: 1rem;
   }
 
+  /* styles.css places the menus over the page with !important. Here they open in the list. */
+  .navbar .nav-links .dropdown .dropdown-content {
+    position: static !important;
+    min-width: 0;
+    margin: 0 0 0 1rem;
+    padding: 0;
+    border: none;
+  }
+
+  .navbar .nav-links .dropdown.active .dropdown-content {
+    margin: 0.25rem 0 0.5rem 1rem;
+    padding: 0.5rem;
+  }
+
   .dropdown.active .dropdown-content {
     max-height: 600px;
     padding: 0.5rem;
@@ -626,8 +640,9 @@ body.menu-open {
 /* Skip to content link */
 .skip-to-content {
   position: absolute;
-  top: -40px;
+  top: 0;
   left: 0;
+  transform: translateY(-300%);
   background: #D4AF37;
   color: #fff;
   padding: 8px 16px;
@@ -638,7 +653,7 @@ body.menu-open {
 }
 
 .skip-to-content:focus {
-  top: 0;
+  transform: none;
 }
 
 /* Focus indicators for all interactive elements */

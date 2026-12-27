@@ -71,12 +71,6 @@
   </url>
 
   <!-- 1/1 Scale Categories -->
-  <url>
-    <loc>https://mydollinventory.com/inventory/1-1-scale/sets.html</loc>
-    <lastmod>2026-02-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
 
   <url>
     <loc>https://mydollinventory.com/inventory/1-1-scale/brands.html</loc>
@@ -87,13 +81,6 @@
 
   <url>
     <loc>https://mydollinventory.com/inventory/1-1-scale/companies.html</loc>
-    <lastmod>2026-02-12</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://mydollinventory.com/inventory/1-1-scale/guides.html</loc>
     <lastmod>2026-02-12</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -147,13 +134,6 @@
 
   <url>
     <loc>https://mydollinventory.com/info/seamless-dolls.html</loc>
-    <lastmod>2026-02-12</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-
-  <url>
-    <loc>https://mydollinventory.com/info/advise.html</loc>
     <lastmod>2026-02-12</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -391,6 +371,42 @@
   <url>
     <loc>https://mydollinventory.com/posts/article.html?id=28</loc>
     <lastmod>2026-01-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mydollinventory.com/posts/article.html?id=29</loc>
+    <lastmod>2026-02-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mydollinventory.com/posts/article.html?id=30</loc>
+    <lastmod>2026-02-16</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mydollinventory.com/posts/article.html?id=31</loc>
+    <lastmod>2026-02-17</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mydollinventory.com/posts/article.html?id=32</loc>
+    <lastmod>2026-06-09</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mydollinventory.com/posts/article.html?id=33</loc>
+    <lastmod>2026-08-10</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+  </url>
+  <url>
+    <loc>https://mydollinventory.com/posts/article.html?id=34</loc>
+    <lastmod>2026-08-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>

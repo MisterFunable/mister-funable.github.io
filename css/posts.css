@@ -91,12 +91,38 @@
    Category Tabs
    ============================================ */
 
+.posts-featured[hidden] { display: none; }
+
+.posts-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  margin-bottom: var(--ds-space-4, 1rem);
+  padding-bottom: var(--ds-space-4, 1rem);
+  border-bottom: 1px solid var(--ds-slate-200, #e2e8f0);
+}
+.posts-search {
+  flex: 0 1 260px;
+  min-height: 44px;
+  padding: 0 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 22px;
+  background: #fff;
+  color: #1e293b;
+  /* 16px: iPhones zoom in on smaller fields */
+  font: 400 1rem/1.4 -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+}
+.posts-search:focus-visible { outline: 3px solid #D4AF37; outline-offset: 2px; }
+.posts-status { margin: 0 0 1rem; font-size: 0.9rem; color: #64748b; }
+@media (max-width: 600px) {
+  .posts-search { flex-basis: 100%; }
+}
+
 .posts-tabs {
   display: flex;
   gap: 0.5rem;
-  margin-bottom: var(--ds-space-6, 2rem);
-  padding-bottom: var(--ds-space-4, 1rem);
-  border-bottom: 1px solid var(--ds-slate-200, #e2e8f0);
 }
 
 .posts-tab {
@@ -318,6 +344,36 @@
 #google_translate_element .goog-te-combo:focus { border-color: var(--ds-gold); box-shadow: 0 0 0 2px var(--ds-gold-dim); }
 .goog-te-banner-frame { display: none !important; }
 body { top: 0 !important; }
+
+/* Links to the older and the newer post */
+.article-neighbours {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--ds-slate-200, #e2e8f0);
+}
+.article-neighbour {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 1rem 1.25rem;
+  background: #fff;
+  border: 1px solid var(--ds-slate-200, #e2e8f0);
+  border-radius: 12px;
+  color: #1e293b;
+  font-weight: 600;
+  line-height: 1.4;
+  text-decoration: none;
+  transition: border-color 0.2s;
+}
+.article-neighbour:hover, .article-neighbour:focus-visible { border-color: #D4AF37; }
+.article-neighbour:last-child { text-align: right; }
+@media (max-width: 600px) {
+  .article-neighbours { grid-template-columns: 1fr; }
+  .article-neighbour:last-child { text-align: left; }
+}
 
 /* Article Content */
 .article-content {

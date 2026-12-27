@@ -38,12 +38,6 @@
       jp: 'アクセサリー',
       cl: 'Accesorios'
     },
-    'accessories': {
-      en: 'Accessories',
-      es: 'Accesorios',
-      jp: 'アクセサリー',
-      cl: 'Accesorios'
-    },
     'brands': {
       en: 'Brands',
       es: 'Marcas',
@@ -160,6 +154,13 @@
     }
   };
 
+  // The page for each folder. Folders without one are not shown.
+  const sectionPages = {
+    '1-6-scale': '/one-sixth.html',
+    '1-1-scale': '/one-one.html',
+    'info': '/guides.html'
+  };
+
   // Get current language
   function getCurrentLanguage() {
     const lang = localStorage.getItem('preferredLanguage') || 'en';
@@ -196,37 +197,21 @@
       }
     }
 
-    // Build breadcrumb items
-    let currentPath = '';
     segments.forEach((segment, index) => {
-      currentPath += '/' + segment;
       const isLast = index === segments.length - 1;
+      if (!isLast && !sectionPages[segment]) return;
 
       const li = document.createElement('li');
       li.className = 'breadcrumb-item';
-
-      const translation = getTranslation(segment);
-
       if (isLast) {
-        // Last item - no link
-        li.textContent = translation;
+        li.textContent = getTranslation(segment);
+        li.setAttribute('aria-current', 'page');
       } else {
-        // Create link
         const a = document.createElement('a');
-        const linkPath = segment.endsWith('.html') ? currentPath : currentPath + '.html';
-        a.href = linkPath;
-        a.textContent = translation;
-
-        // Add data attributes for language switching
-        Object.keys(breadcrumbData[segment] || {}).forEach(lang => {
-          if (breadcrumbData[segment]) {
-            a.setAttribute(`data-lang-${lang}`, breadcrumbData[segment][lang]);
-          }
-        });
-
+        a.href = sectionPages[segment];
+        a.textContent = getTranslation(segment);
         li.appendChild(a);
       }
-
       breadcrumbList.appendChild(li);
     });
   }
@@ -243,9 +228,10 @@
         container.innerHTML = html;
         // Build breadcrumb trail after HTML is loaded
         buildBreadcrumbs();
+        if (typeof applyLanguage === 'function') applyLanguage(container);
 
         // Listen for language changes
-        document.addEventListener('language-changed', function() {
+        window.addEventListener('language-changed', function() {
           const breadcrumbList = document.getElementById('breadcrumb-list');
           if (breadcrumbList) {
             // Clear existing items except Home

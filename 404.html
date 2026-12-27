@@ -3,7 +3,9 @@
   <head>
     <meta charset="UTF-8" />
     <title data-lang-en="Page Not Found - Undefined Collectibles" data-lang-jp="ページが見つかりません - Undefined Collectibles" data-lang-es="Página No Encontrada - Undefined Collectibles">Page Not Found - Undefined Collectibles</title>
+    <meta name="robots" content="noindex">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://gist.githubusercontent.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https://*.g.doubleclick.net; frame-src https://airtable.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'">
     <meta name="description" content="Sorry, the page you are looking for does not exist. Return to the Doll Inventory homepage or use the navigation to find what you need.">
     <link rel="manifest" href="/site.webmanifest">
     <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon/favicon-32x32.png">
@@ -13,34 +15,13 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Condensed+One&display=swap" rel="stylesheet">
     
-    <!-- Tailwind (Play CDN) - Preflight disabled to preserve existing styles -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-      tailwind.config = {
-        corePlugins: { preflight: false },
-        theme: {
-          extend: {
-            colors: {
-              brand: {
-                gold: '#D4AF37',
-                accent: '#f39c12',
-                text: '#2C2C2C',
-                bg: '#ffffff'
-              }
-            },
-            fontFamily: {
-              heading: ['Special Gothic Condensed One', 'sans-serif']
-            }
-          }
-        }
-      };
-    </script>
-    <link rel="stylesheet" href="css/styles.css" />
-    <link rel="stylesheet" href="css/footer.css" />
+    <link rel="stylesheet" href="/css/styles.css" />
+    <link rel="stylesheet" href="/css/navbar-modern.css">
+    <link rel="stylesheet" href="/css/footer-modern.css" />
     <style>
       .notfound-container {
         text-align: center;
-        padding: 4em 2em;
+        padding: 7em 1.5em 4em;
         max-width: 600px;
         margin: 0 auto;
         min-height: 60vh;
@@ -52,16 +33,16 @@
         font-weight: bold;
       }
       .notfound-container p {
-        font-size: 1.5rem;
-        margin-bottom: 2em;
+        font-size: 1.15rem;
+        margin-bottom: 1.5em;
         color: #666;
         line-height: 1.6;
       }
       .notfound-container a {
-        color: #3498db;
+        color: #8a6d1a;
         text-decoration: none;
         font-size: 1rem;
-        border: 2px solid #3498db;
+        border: 2px solid #8a6d1a;
         padding: 0.8em 2em;
         border-radius: 8px;
         transition: all 0.3s ease;
@@ -69,10 +50,10 @@
         font-weight: 500;
       }
       .notfound-container a:hover {
-        background: #3498db;
+        background: #8a6d1a;
         color: #fff;
         transform: translateY(-2px);
-        box-shadow: 0 4px 12px rgba(52, 152, 219, 0.3);
+        box-shadow: 0 4px 12px rgba(138, 109, 26, 0.3);
       }
       .notfound-container .mascot {
         margin: 2em 0;
@@ -83,29 +64,26 @@
         height: auto;
       }
     </style>
+    <link rel="stylesheet" href="/css/tailwind.css">
   </head>
   <body>
     <div id="navbar-placeholder"></div>
 
-    <div class="notfound-container">
+    <main id="main-content" class="notfound-container">
       <h1>404</h1>
       <p data-lang-en="Sorry, the page you are looking for does not exist. Use the navigation above or return to the homepage to find what you need." data-lang-jp="申し訳ございません。お探しのページは存在しません。上部のナビゲーションを使用するか、ホームページに戻って必要なものを見つけてください。" data-lang-es="Lo sentimos, la página que buscas no existe. Usa la navegación de arriba o regresa a la página principal para encontrar lo que necesitas.">Sorry, the page you are looking for does not exist. Use the navigation above or return to the homepage to find what you need.</p>
 
       <div class="mascot">
-        <img src="assets/images/iratsutoya-style/navigating-error.png" alt="WRONG PAGE" />
+        <img src="/assets/images/iratsutoya-style/navigating-error.webp" alt="" width="260" height="260" />
       </div>
 
       <a href="/" data-lang-en="Go to Homepage" data-lang-jp="ホームページへ" data-lang-es="Ir a la Página Principal">Go to Homepage</a>
-    </div>
+    </main>
 
-    <script src="js/language-switcher.js"></script>
-    <script>
-      // Load navbar
-      fetch('components/navbar.html')
-        .then(response => response.text())
-        .then(data => {
-          document.getElementById('navbar-placeholder').innerHTML = data;
-        });
-    </script>
+    <div id="footer-placeholder"></div>
+
+    <script src="/js/language-switcher.js"></script>
+    <script src="/js/navbar-loader.js"></script>
+    <script src="/js/footer-loader.js"></script>
   </body>
 </html>

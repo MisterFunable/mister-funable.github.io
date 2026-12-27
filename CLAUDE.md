@@ -6,7 +6,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 My Doll Inventory is a static website for cataloging and sharing doll collections, customs, and resin figures. It's a GitHub Pages-hosted site using HTML, CSS, and vanilla JavaScript with Airtable integration for collection management.
 
-**Tech Stack**: HTML5, CSS3 (with Tailwind CDN), vanilla JavaScript, Jekyll (build tool), Airtable embeds, GitHub Gists for content
+**Tech Stack**: HTML5, CSS3 (with a compiled Tailwind file), vanilla JavaScript, Jekyll (build tool), Airtable embeds, GitHub Gists for content
 
 ## Development Commands
 
@@ -173,12 +173,12 @@ Root Pages: index.html, about.html, one-sixth.html, one-one.html, metal-build.ht
 - Data attributes: `[data-lang-en]`, `[data-src]`
 
 **Tailwind Integration**:
-- Play CDN configured with `preflight: false`
+- `css/tailwind.css` is compiled from the classes in the pages: run `make css` after using a new class (`preflight: false`, settings in `tailwind.config.js`)
 - Used alongside custom CSS, not as replacement
 
 ### Multi-Language Support
 
-**Languages**: English (en), Español (es), Español Chile (cl mapped to es)
+**Languages**: English (en), 日本語 (jp), Español (es)
 
 **Implementation**:
 1. Language preference stored in `localStorage.preferredLanguage`
@@ -213,15 +213,21 @@ Load → Show overlay → Iframe onload → Hide overlay
 
 **Content Sources**: GitHub Gists with markdown files
 
-**Fetch Strategy** (with CORS fallbacks):
-1. Direct raw URL
-2. Anonymous raw URL
-3. GitHub API endpoint
-4. CORS proxy services (cors-anywhere, allorigins)
+**Fetch Strategy**: only the raw files of the MisterFunable gists. Never a public proxy.
 
 **Configuration**: `gistConfig` object maps page IDs to Gist IDs and filenames per language
 
-**Rendering**: marked.js for markdown → highlight.js for code blocks → Tailwind classes applied
+**Rendering**: `renderMarkdown()` in `js/safe-markdown.js` (marked, then DOMPurify) → highlight.js for code blocks → Tailwind classes applied. Never put `marked.parse()` output on a page directly.
+
+**Libraries**: marked, DOMPurify and highlight.js are kept in `js/vendor/`, with the version in the file or its first line.
+
+### Content Security Policy
+
+Every page has a CSP `<meta>` tag that lists the hosts it may use. A new embed, script or API host must be added there, or the browser blocks it.
+
+### Posts
+
+`js/posts-data.js` is the only list of posts. The homepage, `posts.html` and `posts/article.html` read it. The steps to add a post are at its top.
 
 ### Loading Screen System
 
@@ -255,13 +261,8 @@ The site includes a custom loading screen (`js/loading-screen.js`) that displays
 Dynamic page banner with intelligent image loading (`js/page-banner.js`):
 
 **Behavior**:
-1. Checks for custom banner image at `/assets/images/banners/{page-name}.webp` (first priority)
-2. Falls back to `/assets/images/banners/{page-name}.png` if WebP not found
-3. Falls back to `/assets/images/banners/{page-name}.jpg` if PNG not found
-4. Uses CSS gradient (defined in stylesheet) as final fallback
-5. Adds `.has-custom-image` class when custom image successfully loads
-
-**WebP Support**: The banner system now prioritizes WebP images for better performance (25-35% smaller file sizes). See `docs/WEBP_IMPLEMENTATION.md` for conversion guidelines.
+1. Pages listed in `BANNER_IMAGES` in `js/page-banner.js` load `/assets/images/banners/{page-name}.webp` and get the `.has-custom-image` class
+2. All other pages keep the CSS gradient
 
 **Page Name Detection**:
 - From `data-page` attribute on `.page-banner` element
@@ -378,9 +379,9 @@ Documentation lives in `/docs/`:
 
 ### Adding Languages
 
-1. Add language code to `SUPPORTED_LANGUAGES` in `js/language-switcher.js`
+1. Add language code to `LANGUAGES` in `js/language-switcher.js`
 2. Add flag button to navbar and footer
-3. Add `data-lang-XX` attributes to translatable elements
+3. Add its HTML code to `HTML_LANG` (`jp` is `ja` there) and add `data-lang-XX` attributes to translatable elements
 4. Create Gist markdown files for content pages
 5. Update language switcher initialization
 
@@ -445,7 +446,7 @@ try {
   <h1>Page Title</h1>
 </div>
 
-<!-- Add image to /assets/images/banners/my-page.png or .jpg -->
+<!-- Add /assets/images/banners/my-page.webp and add the name to BANNER_IMAGES -->
 <!-- Load script -->
 <script src="/js/page-banner.js"></script>
 ```

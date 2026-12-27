@@ -5,6 +5,7 @@ document.addEventListener('DOMContentLoaded', () => {
         .then(response => response.text())
         .then(data => {
           footerPlaceholder.innerHTML = data;
+          if (typeof applyLanguage === 'function') applyLanguage();
 
           // Initialize footer scroll behavior after loading
           initFooterScroll();
@@ -66,6 +67,9 @@ function initFooterScroll() {
 
   // Also check on window resize
   window.addEventListener('resize', checkScrollPosition);
+
+  // Guides and articles arrive after the footer and make the page longer
+  new ResizeObserver(checkScrollPosition).observe(document.body);
 
   // If page is too short to scroll, show footer immediately
   setTimeout(() => {

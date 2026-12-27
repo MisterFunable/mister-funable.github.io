@@ -21,18 +21,9 @@ document.addEventListener('DOMContentLoaded', function () {
         // Initialize language after navbar is loaded
         if (typeof initializeLanguageSwitcher === 'function') {
           initializeLanguageSwitcher();
-        } else {
-          // Fallback if language switcher script hasn't loaded yet
-          const savedLanguage = localStorage.getItem('preferredLanguage') || 'en';
-          if (typeof changeLanguage === 'function') {
-            setTimeout(() => {
-              changeLanguage(savedLanguage);
-            }, 100);
-          }
         }
 
         // Ensure age disclaimer script is loaded exactly once
-        const hasModal = !!document.getElementById('age-disclaimer-modal');
         const hasScriptTag = !!document.querySelector('script[src$="/js/age-disclaimer.js"], script[src$="js/age-disclaimer.js"]');
         const injectedOnce = !!document.querySelector('script[data-age-disclaimer="true"]');
         if (!hasScriptTag && !injectedOnce) {
@@ -222,12 +213,14 @@ function initializeNavbar() {
 
   // Set active state for current page
   function setActiveState() {
-    const currentPath = window.location.pathname;
+    // /posts.html and /posts are the same page
+    const samePath = (path) => path.replace(/\.html$/, '');
+    const currentPath = samePath(window.location.pathname);
     const navLinksElements = document.querySelectorAll('.nav-links a, .dropdown-btn');
 
     navLinksElements.forEach(link => {
-      const href = link.getAttribute('href');
-      if (!href) return;
+      if (!link.getAttribute('href')) return;
+      const href = samePath(link.getAttribute('href'));
 
       // Exact match
       if (href === currentPath) {

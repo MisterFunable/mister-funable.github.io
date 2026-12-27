@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://gist.githubusercontent.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https://*.g.doubleclick.net; frame-src https://airtable.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon/favicon-16x16.png">
@@ -12,31 +13,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Condensed+One&display=swap" rel="stylesheet">
   
-  <!-- Tailwind (Play CDN) - Preflight disabled to preserve existing styles -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      corePlugins: { preflight: false },
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              gold: '#D4AF37',
-              accent: '#f39c12',
-              text: '#2C2C2C',
-              bg: '#ffffff'
-            }
-          },
-          fontFamily: {
-            heading: ['Special Gothic Condensed One', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="/css/navbar-modern.css">
   <link rel="stylesheet" href="css/inventory.css">
-  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="/css/footer-modern.css">
   <link rel="stylesheet" href="css/page-banner.css">
   <!-- Enhanced SEO Meta Tags -->
   <title>1/6 Scale Dolls Collection - Complete Inventory Database | My Doll Inventory</title>
@@ -147,6 +127,7 @@
     }
   }
   </script>
+  <link rel="stylesheet" href="/css/tailwind.css">
 </head>
 
 <body>
@@ -167,7 +148,7 @@
   </section>
 
   <!-- Main Content -->
-  <div class="info-content-container">
+  <div id="main-content" class="info-content-container">
     <div class="info-content-wrapper">
       <div class="inventory-grid">
       <div class="inventory-card" data-bg="assets/images/1-6-accessories.jpg">

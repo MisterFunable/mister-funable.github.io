@@ -17,7 +17,7 @@ ASSETS_DIR := assets
 CSS_DIR := css
 JS_DIR := js
 
-.PHONY: all clean install serve build format help deploy
+.PHONY: all clean install serve build format help deploy css
 
 # Default target
 all: help
@@ -55,6 +55,10 @@ clean:
 format-html:
 	@echo "$(CYAN)Formatting HTML files...$(RESET)"
 	@find . -name "*.html" -not -path "./$(DIST_DIR)/*" -not -path "./vendor/*" -exec prettier --write {} +
+
+# Build css/tailwind.css from the classes the pages use
+css:
+	@npx --yes tailwindcss@3.4.17 -c tailwind.config.js -i css/tailwind-source.css -o css/tailwind.css --minify
 
 # Format CSS files
 format-css:

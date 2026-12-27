@@ -4,6 +4,7 @@ Thumbs.db
 ehthumbs.db
 Desktop.ini
 .playwright-mcp/
+.claude/settings.local.json
 changes
 
 # Node (if you use it)

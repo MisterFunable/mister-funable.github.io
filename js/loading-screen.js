@@ -110,7 +110,7 @@
 
     const loadingHTML = `
       <div class="loading-screen" id="loading-screen">
-        <img src="/assets/images/mascot/bunny-suit.png"
+        <img src="/assets/images/mascot/bunny-suit.webp"
              alt="Loading"
              class="loading-mascot"
              onerror="this.style.display='none'">
@@ -237,7 +237,6 @@
         // Fallback: force hide after 45 seconds
         setTimeout(() => {
           if (!progressComplete) {
-            console.log('Loading screen timeout - force hiding');
             hideLoadingScreen();
           }
         }, 45000);
@@ -262,7 +261,6 @@
       // Fallback: force hide after 45 seconds
       setTimeout(() => {
         if (!progressComplete) {
-          console.log('Loading screen timeout - force hiding');
           hideLoadingScreen();
         }
       }, 45000);

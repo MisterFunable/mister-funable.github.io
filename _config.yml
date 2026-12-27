@@ -1,1 +1,13 @@
-
+# Files that are for working on the site, not for visitors.
+exclude:
+  - CLAUDE.md
+  - README.md
+  - docs
+  - Makefile
+  - Gemfile
+  - Gemfile.lock
+  - tailwind.config.js
+  - css/tailwind-source.css
+  - assets/images/banners/README.md
+  - node_modules
+  - vendor/bundle

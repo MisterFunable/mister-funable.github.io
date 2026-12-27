@@ -199,4 +199,4 @@ Peace!
 
 Me letting the AI take the control:
 
-<iframe src="https://cdn.embedly.com/widgets/media.html?src=https%3A%2F%2Fwww.youtube.com%2Fembed%2FQjM6xbJglPY%3Ffeature%3Doembed&display_name=YouTube&url=https%3A%2F%2Fwww.youtube.com%2Fwatch%3Fv%3DQjM6xbJglPY&image=https%3A%2F%2Fi.ytimg.com%2Fvi%2FQjM6xbJglPY%2Fhqdefault.jpg&type=text%2Fhtml&schema=youtube" title="" height="480" width="854"></iframe>
+<iframe src="https://www.youtube-nocookie.com/embed/QjM6xbJglPY" title="YouTube video" width="560" height="315" loading="lazy" allowfullscreen></iframe>

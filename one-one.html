@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://gist.githubusercontent.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https://*.g.doubleclick.net; frame-src https://airtable.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon/favicon-16x16.png">
@@ -12,31 +13,10 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Condensed+One&display=swap" rel="stylesheet">
   
-  <!-- Tailwind (Play CDN) - Preflight disabled to preserve existing styles -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      corePlugins: { preflight: false },
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              gold: '#D4AF37',
-              accent: '#f39c12',
-              text: '#2C2C2C',
-              bg: '#ffffff'
-            }
-          },
-          fontFamily: {
-            heading: ['Special Gothic Condensed One', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
   <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="/css/navbar-modern.css">
   <link rel="stylesheet" href="css/inventory.css">
-  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="/css/footer-modern.css">
   <link rel="stylesheet" href="css/page-banner.css">
   <!-- Enhanced SEO Meta Tags -->
   <title>1/1 Scale Dolls Collection - Life-Size Collectibles Database | My Doll Inventory</title>
@@ -99,20 +79,14 @@
         {
           "@type": "ListItem",
           "position": 1,
-          "name": "Complete Sets",
-          "url": "https://mydollinventory.com/inventory/1-1-scale/sets.html"
-        },
-        {
-          "@type": "ListItem",
-          "position": 2,
           "name": "Brands",
           "url": "https://mydollinventory.com/inventory/1-1-scale/brands.html"
         },
         {
           "@type": "ListItem",
-          "position": 3,
-          "name": "Guides",
-          "url": "https://mydollinventory.com/inventory/1-1-scale/guides.html"
+          "position": 2,
+          "name": "Companies",
+          "url": "https://mydollinventory.com/inventory/1-1-scale/companies.html"
         }
       ]
     },
@@ -135,6 +109,7 @@
     }
   }
   </script>
+  <link rel="stylesheet" href="/css/tailwind.css">
 </head>
 
 <body>
@@ -155,25 +130,9 @@
   </section>
 
   <!-- Main Content -->
-  <div class="info-content-container">
+  <div id="main-content" class="info-content-container">
     <div class="info-content-wrapper">
       <div class="inventory-grid">
-      <div class="inventory-card" data-bg="assets/images/1-1-dolls.jpg">
-        <a href="inventory/1-1-scale/sets.html" class="card-link">
-          <div class="card-overlay"></div>
-          <div class="card-content">
-            <h2 class="card-title" data-lang-en="Complete Sets" data-lang-jp="コンプリートセット" data-lang-es="Sets Completos">Complete Sets</h2>
-            <p class="card-description"
-              data-lang-en="Explore premium 1/1 scale doll complete sets with all accessories"
-              data-lang-jp="すべてのアクセサリーを含むプレミアム1/1スケールドールのコンプリートセットを探索"
-              data-lang-es="Explora sets completos premium de muñecas escala 1/1 con todos los accesorios">
-              Explore premium 1/1 scale doll complete sets with all accessories
-            </p>
-          </div>
-          <span class="card-arrow">→</span>
-        </a>
-      </div>
-
       <div class="inventory-card" data-bg="assets/images/1-1-dolls.jpg">
         <a href="inventory/1-1-scale/brands.html" class="card-link">
           <div class="card-overlay"></div>
@@ -206,21 +165,6 @@
         </a>
       </div>
 
-      <div class="inventory-card" data-bg="assets/images/default-alt-purple.jpg">
-        <a href="inventory/1-1-scale/guides.html" class="card-link">
-          <div class="card-overlay"></div>
-          <div class="card-content">
-            <h2 class="card-title" data-lang-en="Guides" data-lang-jp="ガイド" data-lang-es="Guías">Guides</h2>
-            <p class="card-description"
-              data-lang-en="Expert guides and tips for 1/1 scale doll collecting and maintenance"
-              data-lang-jp="1/1スケールドールの収集とメンテナンスのためのエキスパートガイドとヒント"
-              data-lang-es="Guías expertas y consejos para coleccionar y mantener muñecas escala 1/1">
-              Expert guides and tips for 1/1 scale doll collecting and maintenance
-            </p>
-          </div>
-          <span class="card-arrow">→</span>
-        </a>
-      </div>
     </div>
     </div>
   </div>

@@ -4,6 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://gist.githubusercontent.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https://*.g.doubleclick.net; frame-src https://airtable.com https://www.youtube-nocookie.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon/favicon-16x16.png">
@@ -12,6 +13,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Condensed+One&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/css/styles.css">
+  <link rel="stylesheet" href="/css/navbar-modern.css">
   <link rel="stylesheet" href="/css/loading-screen.css">
   <link rel="stylesheet" href="/css/breadcrumbs.css">
   <link rel="stylesheet" href="/css/iframe-enhanced.css">
@@ -51,7 +53,7 @@
   <div id="breadcrumb-container"></div>
 
   <!-- Main Content -->
-  <div class="responsive-iframe-container">
+  <div id="main-content" class="responsive-iframe-container">
     <div class="iframe-wrapper">
       <iframe id="airtableFrame" 
         data-src="https://airtable.com/embed/app1visErgGQUtgGR/shrCxbWjNFLjg3zqO"

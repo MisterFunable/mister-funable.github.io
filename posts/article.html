@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://www.googletagmanager.com https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://www.gstatic.com https://translate.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https:; connect-src 'self' https://gist.githubusercontent.com https://www.googletagmanager.com https://*.google-analytics.com https://*.analytics.google.com https://www.google.com https://*.g.doubleclick.net https://translate.google.com https://translate.googleapis.com https://translate-pa.googleapis.com https://www.gstatic.com; frame-src https://airtable.com https://www.youtube-nocookie.com https://translate.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/icons/favicon/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="/assets/icons/favicon/favicon-16x16.png">
@@ -11,35 +12,15 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Special+Gothic+Condensed+One&display=swap" rel="stylesheet">
 
-  <!-- Tailwind (Play CDN) -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      corePlugins: { preflight: false },
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              gold: '#D4AF37',
-              accent: '#f39c12',
-              text: '#2C2C2C',
-              bg: '#ffffff'
-            }
-          },
-          fontFamily: {
-            heading: ['Special Gothic Condensed One', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
   <link rel="stylesheet" href="/css/styles.css">
   <link rel="stylesheet" href="/css/navbar-modern.css">
   <link rel="stylesheet" href="/css/posts.css">
   <link rel="stylesheet" href="/css/footer-modern.css">
 
   <!-- marked.js for markdown rendering -->
-  <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+  <script src="/js/vendor/marked-15.0.12.min.js"></script>
+  <script src="/js/vendor/purify.min.js"></script>
+  <script src="/js/safe-markdown.js"></script>
 
   <!-- Google Analytics 4 -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-RJ7GFZ6R5Q"></script>
@@ -65,6 +46,7 @@
   <meta name="twitter:title" content="Article | My Doll Inventory">
   <meta name="twitter:description" content="Read articles about dolls, figures, tech, and more on My Doll Inventory.">
   <meta name="twitter:image" content="https://mydollinventory.com/assets/images/mascot/bunny-suit.png">
+  <link rel="stylesheet" href="/css/tailwind.css">
 </head>
 <body>
   <a href="#main-content" class="skip-to-content">Skip to main content</a>
@@ -95,6 +77,7 @@
   <script src="/js/navbar-loader.js"></script>
   <script src="/js/footer-loader.js"></script>
   <script src="/js/language-switcher.js"></script>
+  <script src="/js/posts-data.js"></script>
   <script src="/js/post-loader.js"></script>
 
   <!-- Google Translate Widget -->
@@ -108,6 +91,6 @@
       }, 'google_translate_element');
     }
   </script>
-  <script src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+  <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
